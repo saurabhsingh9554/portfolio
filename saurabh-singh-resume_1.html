@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saurabh Singh — Finance Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1F3D;
+    --navy-deep:#0A1529;
+    --paper:#F7F5F0;
+    --paper-dim:#EFEBE2;
+    --brass:#A9813F;
+    --brass-light:#C9A662;
+    --slate:#3A3F4B;
+    --rule:#D8D3C8;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--slate);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+  }
+
+  .wrap{max-width:840px;margin:0 auto;padding:0 32px;}
+
+  /* ===== HEADER / LEDGER HERO ===== */
+  header{
+    background:var(--navy);
+    color:var(--paper);
+    padding:72px 0 0 0;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--brass-light);
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:clamp(40px,7vw,64px);
+    line-height:1.05;
+    letter-spacing:-.01em;
+  }
+  .role{
+    font-family:'Source Serif 4', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(18px,2.4vw,22px);
+    color:var(--brass-light);
+    margin-top:12px;
+  }
+  .subline{
+    margin-top:22px;
+    max-width:520px;
+    font-size:15px;
+    color:#C7CDDB;
+  }
+  .contact-row{
+    margin-top:34px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:#C7CDDB;
+    padding-bottom:34px;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+  }
+  .contact-row a{color:#C7CDDB;text-decoration:none;border-bottom:1px dotted rgba(199,205,219,.5);}
+  .contact-row a:hover{color:var(--brass-light);border-color:var(--brass-light);}
+
+  /* ledger strip under hero */
+  .ledger-strip{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 0;
+  }
+  .ledger-strip .item{flex:1;text-align:center;border-right:1px solid rgba(255,255,255,0.12);}
+  .ledger-strip .item:last-child{border-right:none;}
+  .ledger-strip .num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:22px;
+    color:var(--brass-light);
+    font-weight:500;
+  }
+  .ledger-strip .lbl{
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#8E97AC;
+    margin-top:4px;
+  }
+
+  /* ===== SECTIONS ===== */
+  section{padding:56px 0;border-bottom:1px solid var(--rule);}
+  section:last-of-type{border-bottom:none;}
+
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:28px;
+  }
+  .sec-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--brass);
+    letter-spacing:.1em;
+  }
+  .sec-title{
+    font-family:'Source Serif 4', serif;
+    font-weight:600;
+    font-size:26px;
+    color:var(--navy);
+  }
+  .sec-title:after{
+    content:"";
+  }
+
+  .lede{
+    font-size:16.5px;
+    max-width:640px;
+    color:var(--slate);
+  }
+
+  /* ===== EDUCATION LEDGER TABLE ===== */
+  .ledger{
+    width:100%;
+    border-collapse:collapse;
+  }
+  .ledger th{
+    text-align:left;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#8B8272;
+    font-weight:500;
+    padding:0 0 10px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .ledger th.num-col, .ledger td.num-col{text-align:right;}
+  .ledger td{
+    padding:16px 0;
+    border-bottom:1px solid var(--rule);
+    vertical-align:top;
+  }
+  .ledger tr:last-child td{border-bottom:none;}
+  .ledger .stage{
+    font-family:'Source Serif 4', serif;
+    font-weight:600;
+    font-size:17px;
+    color:var(--navy);
+  }
+  .ledger .inst{
+    font-size:13.5px;
+    color:#767c88;
+    margin-top:3px;
+  }
+  .ledger .score{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:17px;
+    color:var(--brass);
+    font-weight:500;
+  }
+  .ledger .current{
+    display:inline-block;
+    margin-top:6px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    background:var(--navy);
+    color:var(--brass-light);
+    padding:3px 8px;
+    border-radius:2px;
+  }
+
+  /* ===== SKILLS ===== */
+  .skill-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .skill-pill{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    border:1px solid var(--navy);
+    color:var(--navy);
+    padding:8px 16px;
+    border-radius:2px;
+  }
+
+  /* ===== FOCUS / OBJECTIVE ===== */
+  .focus-box{
+    border-left:3px solid var(--brass);
+    padding:6px 0 6px 22px;
+  }
+  .focus-box p{font-size:16.5px;color:var(--navy);}
+
+  /* ===== ACHIEVEMENT ===== */
+  .achievement{
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+  }
+  .ach-mark{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    color:var(--brass);
+    line-height:1;
+  }
+  .achievement h3{
+    font-family:'Source Serif 4', serif;
+    font-size:18px;
+    color:var(--navy);
+    margin-bottom:6px;
+  }
+  .achievement p{font-size:14.5px;color:var(--slate);}
+
+  /* ===== ORIGIN / PROFILE STRIP ===== */
+  .origin-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .origin-item .k{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#8B8272;
+    margin-bottom:5px;
+  }
+  .origin-item .v{
+    font-family:'Source Serif 4', serif;
+    font-size:17px;
+    color:var(--navy);
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--navy-deep);
+    color:#8E97AC;
+    padding:38px 0;
+    text-align:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.05em;
+  }
+  footer a{color:var(--brass-light);text-decoration:none;}
+
+  @media (max-width:600px){
+    .ledger-strip{flex-direction:column;gap:16px;}
+    .ledger-strip .item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:12px;}
+    .ledger-strip .item:last-child{border-bottom:none;padding-bottom:0;}
+    .origin-grid{grid-template-columns:1fr;}
+    .ledger th.num-col, .ledger td.num-col{text-align:left;}
+  }
+
+  a:focus-visible, .skill-pill:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Career Statement</div>
+    <h1>Saurabh Singh</h1>
+    <div class="role">Finance Aspirant &amp; MBA Candidate</div>
+    <p class="subline">Seeking roles in Finance — bringing a consistent academic ledger, an economics &amp; geography foundation, and an MBA in progress at IIT Jodhpur.</p>
+    <div class="contact-row">
+      <a href="mailto:saurabhsingh30102@gmail.com">saurabhsingh30102@gmail.com</a>
+      <span>Gonda, Uttar Pradesh</span>
+      <span>Educated in Lucknow</span>
+    </div>
+    <div class="ledger-strip">
+      <div class="item"><div class="num">93.5%</div><div class="lbl">Class 10</div></div>
+      <div class="item"><div class="num">89.2%</div><div class="lbl">Class 12</div></div>
+      <div class="item"><div class="num">62.16%</div><div class="lbl">B.A.</div></div>
+      <div class="item"><div class="num">MBA</div><div class="lbl">In Progress</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section id="objective">
+    <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">Objective</span></div>
+    <div class="focus-box">
+      <p>To build a career in Finance, applying an economics-and-geography academic base and an ongoing MBA to roles in financial analysis, corporate finance, or related functions.</p>
+    </div>
+  </section>
+
+  <section id="origin">
+    <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">Profile</span></div>
+    <div class="origin-grid">
+      <div class="origin-item">
+        <div class="k">Hometown</div>
+        <div class="v">Gonda, Uttar Pradesh</div>
+      </div>
+      <div class="origin-item">
+        <div class="k">Schooling</div>
+        <div class="v">Lucknow Public School</div>
+      </div>
+      <div class="origin-item">
+        <div class="k">Undergraduate Subjects</div>
+        <div class="v">Economics &amp; Geography</div>
+      </div>
+      <div class="origin-item">
+        <div class="k">Currently Pursuing</div>
+        <div class="v">MBA, IIT Jodhpur</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">Academic Ledger</span></div>
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th class="num-col">Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="stage">MBA</div>
+            <div class="inst">Indian Institute of Technology, Jodhpur</div>
+            <span class="current">In Progress</span>
+          </td>
+          <td class="num-col"><span class="score">—</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="stage">Bachelor of Arts</div>
+            <div class="inst">National P.G. College, Lucknow · Economics &amp; Geography</div>
+          </td>
+          <td class="num-col"><span class="score">62.16%</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="stage">Class 12</div>
+            <div class="inst">Lucknow Public School · PCM (Physics, Chemistry, Maths)</div>
+          </td>
+          <td class="num-col"><span class="score">89.2%</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="stage">Class 10</div>
+            <div class="inst">Lucknow Public School</div>
+          </td>
+          <td class="num-col"><span class="score">93.5%</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">Skills</span></div>
+    <div class="skill-list">
+      <span class="skill-pill">Excel (Certified)</span>
+      <span class="skill-pill">Economics</span>
+      <span class="skill-pill">Geography</span>
+      <span class="skill-pill">Financial Analysis (MBA in progress)</span>
+    </div>
+  </section>
+
+  <section id="achievement">
+    <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">Achievement</span></div>
+    <div class="achievement">
+      <div class="ach-mark">&#10022;</div>
+      <div>
+        <h3>Academic Excellence Award</h3>
+        <p>Conferred by the Defence Minister of India, in recognition of academic performance.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    Saurabh Singh &nbsp;·&nbsp; <a href="mailto:saurabhsingh30102@gmail.com">saurabhsingh30102@gmail.com</a> &nbsp;·&nbsp; Gonda, Uttar Pradesh
+  </div>
+</footer>
+
+</body>
+</html>
